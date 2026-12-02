@@ -30,6 +30,12 @@ src/shared/ai-vault/resume/ai-vault-resume-command.ts                  resume �
 src/shared/native-chat/input/commands/native-chat-agent-profiles.ts   技能 profile
 src/main/ai-vault/{discovery,parsing,scope,parse-cache}/…              各穷尽表
 src/main/ai-vault-search/indexing/session-search-index-consumer.ts     索引开关
+src/main/rate-limits/providers/antigravity/                           恢复的 agy 用量查询（上游 289e3c029e 移除）
+src/main/runtime/rpc/methods/accounts/antigravity-accounts.ts         accounts.antigravityUsage RPC
+src/renderer/src/components/settings/accounts/providers/AntigravityAccountsSection.tsx  用量行
+src/renderer/src/assets/main.css                                      --chat-unread / --chat-link 跟随 --primary
+src/renderer/src/components/native-chat/markdown/native-chat-markdown.css  标题/表格/引用排版
+src/renderer/src/components/native-chat/queue/*                       排队卡紧凑化
 ```
 
 绝大多数是**追加一项**，冲突时几乎总是「两边都加了一行」，取并集即可。
