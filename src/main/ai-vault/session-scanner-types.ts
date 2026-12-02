@@ -62,6 +62,8 @@ export type AiVaultScanOptions = {
   clineSessionsDir?: string
   kimiSessionsDir?: string
   museSessionsDir?: string
+  /** dsh's sessions root, so a scan can pin it away from DSH_HOME. */
+  dshSessionsDir?: string
   jcodeSessionsDir?: string
   kiroSessionsDir?: string
   kiroV3SessionsDir?: string

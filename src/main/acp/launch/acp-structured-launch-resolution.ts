@@ -246,11 +246,12 @@ export function acpStructuredLaunchPart(
     const afterSkill = overlayLaunchEnvironment({ env, envToDelete }, process.platform, skill?.env)
     // The agent's own servers, which a same-named server from the host's list leaves running. Like
     // its other tools, a read-only session gets none.
+    const childEnvironment = childEnvironmentView(env, inherited, envToDelete)
     const ownServers = basis.readOnly
       ? []
       : ((await spec.ownMcpServers?.({
           cwd,
-          env: childEnvironmentView(env, inherited, envToDelete),
+          env: childEnvironment,
           version: launchedVersion
         })) ?? [])
     // An agent that ignores a session's servers gets none of the host list's; a bot's own are noted off.
@@ -279,10 +280,15 @@ export function acpStructuredLaunchPart(
     // The host list's never shares a name with the agent's own (above).
     // A loader that needs the agent's version reads nothing without it (a kept agent's launch).
     const ownRead = !spec.ownMcpServers || (launchedVersion ?? null) !== null
-    const { mcpServers, toolsKey } = await acpLaunchServers(tools, ownServers, toolsOff, ownRead, {
-      agent: spec.agent,
-      dataDirectory: deps.dataDirectory
-    })
+    const launchEnvironment = childEnvironmentView(env, inherited, envToDelete)
+    const { mcpServers, toolsKey } = await acpLaunchServers(
+      tools,
+      ownServers,
+      toolsOff,
+      ownRead,
+      { agent: spec.agent, dataDirectory: deps.dataDirectory },
+      spec.absoluteMcpCommands ? launchEnvironment : null
+    )
     const head = agentSessionProviderHandleChainHead(record.providerHandleChain)
     // A load restores the conversation's own model, and a stale role there would stop the agent
     // before it opens; resumed chats apply their model through the session instead.

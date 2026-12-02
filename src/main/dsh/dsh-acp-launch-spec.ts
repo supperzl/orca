@@ -104,6 +104,8 @@ export const DSH_LAUNCH_SPEC: AcpLaunchSpec = {
     ]
   },
   instructions: deliverDshInstructions,
+  // dsh validates session/new against ACP: a session's stdio server must name an absolute command.
+  absoluteMcpCommands: true,
   transcriptImport: DSH_TRANSCRIPT_IMPORT,
   sessionHistory: DSH_SESSION_HISTORY,
   // DSH ACP implements session/resume without transcript replay and has no session/delete.

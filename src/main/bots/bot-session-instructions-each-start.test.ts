@@ -38,6 +38,8 @@ describe('standing instructions on every start', () => {
       kilo: true,
       'mimo-code': true,
       droid: true,
+      // dsh reads its folder's AGENTS.md chain at each start and reconciles it on resume.
+      dsh: true,
       'qwen-code': true,
       cline: true,
       devin: false,
