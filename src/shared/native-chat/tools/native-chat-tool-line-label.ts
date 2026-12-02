@@ -34,7 +34,10 @@ export const NATIVE_CHAT_TOOL_ROW_VERB_COPY = {
   triedFetch: 'Tried to fetch',
   searchingWeb: 'Searching the web',
   searchedWeb: 'Searched the web',
-  triedSearchWeb: 'Tried to search the web'
+  triedSearchWeb: 'Tried to search the web',
+  plan: 'Updated the plan',
+  task: 'Task',
+  scheduled: 'Scheduled'
 } as const
 
 export type NativeChatToolRowVerb = keyof typeof NATIVE_CHAT_TOOL_ROW_VERB_COPY
@@ -121,6 +124,17 @@ export function nativeChatToolLineLabel(
       verb = read ? 'read' : 'edited'
     }
     target = filePath?.split(/[\\/]/).findLast((part) => part.length > 0) ?? target
+  } else if (category === 'todoList') {
+    const name = call.name.trim().toLowerCase()
+    verb = name === 'schedule' ? 'scheduled' : name === 'manage_task' ? 'task' : 'plan'
+    const goal =
+      nativeChatToolInputText(call.input, 'plan') ??
+      nativeChatToolInputText(call.input, 'title') ??
+      nativeChatToolInputText(call.input, 'description')
+    if (goal) {
+      target = goal
+      title = goal
+    }
   } else if (category === 'subAgentActivity') {
     verb = 'subagent'
     target = nativeChatToolInputText(call.input, 'description') ?? target

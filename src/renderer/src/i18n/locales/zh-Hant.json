@@ -21506,7 +21506,10 @@
           "triedSearch": "嘗試搜尋",
           "triedList": "嘗試列出",
           "triedFetch": "嘗試取得",
-          "triedSearchWeb": "嘗試搜尋網頁"
+          "triedSearchWeb": "嘗試搜尋網頁",
+          "plan": "更新了計劃",
+          "task": "任務",
+          "scheduled": "定時任務"
         },
         "runBrowserOne": "已使用瀏覽器",
         "runPlanOne": "已更新計畫",

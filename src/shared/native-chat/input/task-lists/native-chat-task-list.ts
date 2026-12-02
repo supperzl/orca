@@ -13,6 +13,12 @@ export type NativeChatTaskListTool = 'todowrite' | 'update_plan'
 
 export function nativeChatTaskListTool(name: string): NativeChatTaskListTool | null {
   const normalized = name.trim().toLowerCase()
+  if (normalized === 'todo_write') {
+    return 'todowrite'
+  }
+  if (normalized === 'update_steps') {
+    return 'update_plan'
+  }
   return normalized === 'todowrite' || normalized === 'update_plan' ? normalized : null
 }
 
@@ -42,19 +48,30 @@ export function normalizeNativeChatTaskList(
     }
   }
   const value = record(input)
-  const entries = tool === 'todowrite' ? value?.todos : value?.plan
+  const entries = tool === 'todowrite' ? value?.todos : (value?.plan ?? value?.steps)
   if (!Array.isArray(entries)) {
     return null
   }
   const tasks: NativeChatTask[] = []
   for (const entry of entries) {
     const item = record(entry)
-    const content = nonemptyString(tool === 'todowrite' ? item?.content : item?.step)
+    const content = nonemptyString(
+      tool === 'todowrite'
+        ? item?.content
+        : (item?.step ??
+            item?.title ??
+            item?.name ??
+            (typeof entry === 'string' ? entry : undefined))
+    )
     if (!item || !content) {
       continue
     }
     const status =
-      item.status === 'in_progress' || (tool === 'update_plan' && item.status === 'inProgress')
+      item.status === 'in_progress' ||
+      item.status === 'inProgress' ||
+      item.status === 'running' ||
+      item.status === 'active' ||
+      (tool === 'update_plan' && item.status === 'inProgress')
         ? 'in_progress'
         : item.status === 'completed'
           ? 'completed'
