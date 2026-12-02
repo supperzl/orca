@@ -12,10 +12,10 @@ upstream  https://github.com/stablyai/orca.git   # 官方
 
 分支：
 
-| 分支              | 用途                                                  |
-| ----------------- | ----------------------------------------------------- |
-| `main`            | 只做快进到上游 tag（永不提交自己的改动）              |
-| `dsh-first-class` | dsh + UI 改动，按主题拆成多个 commit，跟随上游 rebase |
+| 分支     | 用途                                                  |
+| -------- | ----------------------------------------------------- |
+| `main`   | 只做快进到上游 tag（永不提交自己的改动）              |
+| `custom` | dsh + UI 改动，按主题拆成多个 commit，跟随上游 rebase |
 
 ## 我们的改动面（越少越好，方便 rebase）
 
@@ -38,12 +38,12 @@ src/main/ai-vault-search/indexing/session-search-index-consumer.ts     索引开
 
 ```bash
 git fetch upstream --tags
-git checkout main && git merge --ff-only upstream/main   # 或某个 release tag
-git checkout dsh-first-class
-git rebase --onto v1.4.287 v1.4.286 dsh-first-class       # 把我们的提交搬到新 tag 上
+git checkout main && git merge --ff-only upstream/main   # main 永远跟随官方 main
+git checkout custom
+git rebase --onto v1.4.287 v1.4.286 custom       # 把我们的提交搬到新 tag 上
 pnpm run typecheck                                        # 穷尽表会立刻告诉我们上游加了什么 agent
 pnpm run build:mac                                        # 重打
-git push --force-with-lease origin dsh-first-class
+git push --force-with-lease origin custom
 ```
 
 typecheck 是这套流程的护栏：上游每新增一个 agent，`Record<AiVaultAgent, …>` / `NativeChatAgent`
