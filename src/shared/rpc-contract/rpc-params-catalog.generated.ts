@@ -1228,7 +1228,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'accounts.antigravityRemove': AntigravityAccountMutationParams,
   'accounts.antigravityReorder': AntigravityAccountReorderParams,
   'accounts.antigravitySelect': AntigravityAccountSelectParams,
-  'accounts.antigravityUsage': AntigravityAccountTargetParams,
   'accounts.beginClaudeSignIn': BeginClaudeSignInParams,
   'accounts.cancelClaudeSignIn': FinishClaudeSignInParams,
   'accounts.consumeCodexResetCredit': ConsumeCodexResetCreditParams,
