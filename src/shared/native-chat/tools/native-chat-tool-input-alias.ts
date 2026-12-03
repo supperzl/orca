@@ -18,6 +18,9 @@ const KEY_ALIASES: Readonly<Record<string, string>> = {
   Url: 'url',
   URL: 'url',
   Explanation: 'description',
+  // A rewrite sends the whole file as `Replacement` with no `Edits`; a replacement sends `Target` too.
+  Replacement: 'new_string',
+  Target: 'old_string',
   Edits: 'edits'
 }
 

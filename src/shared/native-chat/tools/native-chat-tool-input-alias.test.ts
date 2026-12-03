@@ -21,6 +21,16 @@ describe('aliasToolInputKeys', () => {
     ])
   })
 
+  it('reads a whole-file rewrite as an addition', () => {
+    const input = { Path: '/p/a.cc', Replacement: 'one\ntwo' }
+
+    expect(diffFromToolCall('edit_file', input)).toEqual([
+      { kind: 'meta', text: '/p/a.cc' },
+      { kind: 'add', text: 'one' },
+      { kind: 'add', text: 'two' }
+    ])
+  })
+
   it('keeps the entries of a multi-edit call in order', () => {
     const input = {
       Path: '/p/a.cc',
