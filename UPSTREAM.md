@@ -26,40 +26,40 @@ fork 只做上游没有的东西（当前就是 dsh 一等公民 + 少量 dsh �
 
 ## 我们的改动面（越少越好，方便 rebase）
 
-基线：`v1.4.287`（42 个文件）。
+基线：`v1.4.291`（21 个文件）。
+
+**dsh 已由上游接管**（v1.4.291 起）：ACP 启动 spec、专属 dialect、hook 包与 home patch、
+transcript import、历史扫描（含工具调用事件）、`NATIVE_CHAT_AGENTS`/`BOT_AGENTS`/`AI_VAULT_AGENTS`
+名单、技能 profile、前言投递（Cordis `--patch` 注入）都是上游实现。我们原来那批 dsh 提交已整段丢弃。
+
+剩下的只有上游没做的：
 
 ```
-# dsh 作为一等公民
-src/main/dsh/                                      新增：ACP 启动 spec（--profile acp）
-src/main/acp/launch/acp-launch-registry.ts         注册 spec
-src/main/acp/launch/{acp-instructions,acp-launch-contract,acp-structured-launch-resolution}.ts
-                                                   AGENTS.md/CLAUDE.md 前言投递 + absoluteMcpCommands
-src/shared/agent-launch/permissions/agent-chat-permission-support.ts   原生聊天名单/权限模式
-src/shared/bots/bot-record-schemas.ts              BOT_AGENTS 加入 dsh
-src/main/bots/bot-tools-acp.ts                     ACP mcpServers 命令解析成绝对路径
-src/main/ai-vault/scanners/dsh/                    新增：历史扫描 + 解析
-src/main/ai-vault/{discovery,parsing,scope,parse-cache,session-scanner-types}.ts   各穷尽表 + dshSessionsDir
-src/main/ai-vault-search/indexing/session-search-index-consumer.ts     索引开关
-src/shared/ai-vault/{contracts,session-display,resume}/…               白名单、显示名、log、resume
-src/shared/native-chat/input/{commands,task-lists}/…                   技能 profile、任务清单
-src/shared/native-chat/tools/*                     工具输入别名（agy 大写 key）与 dsh 工具名
+# dsh 相关的两处补丁
+src/main/dsh/dsh-acp-launch-spec.ts                absoluteMcpCommands: true
+src/main/acp/launch/{acp-launch-contract,acp-structured-launch-resolution}.ts
+                                                   该开关的声明与调用点
+src/main/bots/bot-tools-acp.ts                     ACP mcpServers 裸命令按会话 PATH 解析成绝对路径
+src/shared/native-chat/input/task-lists/native-chat-task-list.ts   dsh 的 todo_write / update_steps（steps 字段）
+
+# 工具行（Gemini/agy 的输入形状上游还不认）
+src/shared/native-chat/tools/native-chat-tool-input-alias.ts       大写 key → 规范 key（新增）
+src/shared/native-chat/tools/native-chat-diff.ts                  edits 多段、整文件重写
+src/shared/native-chat/tools/native-chat-tool-summary.ts          归一化入口接别名
+src/shared/native-chat/tools/native-chat-tool-line-label.ts        任务/子代理/计划/MCP 短值
+src/shared/native-chat/tools/native-chat-tool-icon.ts              dsh 工具名分类
+src/shared/native-chat/tools/native-chat-tool-input-text.ts
 src/renderer/src/components/native-chat/tools/lines/native-chat-tool-line-label.ts
 
 # UI 打磨
-src/renderer/src/assets/main.css                                      --chat-unread / --chat-link 跟随 --primary
-src/renderer/src/components/native-chat/appearance/*                  行内 code 边框
-src/renderer/src/components/native-chat/markdown/native-chat-markdown.css   标题/表格/引用排版
-src/renderer/src/components/native-chat/queue/*                       排队卡紧凑化
-src/renderer/src/components/native-chat/messages/reasoning/*           思考单行摘要 + 追尾
-src/renderer/src/i18n/locales/{zh,zh-Hant}.json                       dsh 工具行动词的中文文案
+src/renderer/src/assets/main.css                   --chat-unread / --chat-link 跟随 --primary
+src/renderer/src/components/native-chat/appearance/*  行内 code 边框
+src/renderer/src/i18n/locales/{en,zh,zh-Hant}.json 工具行动词（plan/task/scheduled）
 ```
 
-**agy 用量完全交给上游**：`v1.4.287` 以 opt-in 方式恢复了它（设置 → 账户 → Antigravity，或
-外观 → 状态栏开关，默认关闭，开启需确认风险说明），实现比我们原来的更全（独立 fetch lane、
-Windows 发现、pool 标签）。我们自研的那套（`accounts.antigravityUsage` RPC、状态栏 chip、
-设置页用量行、pool 文案与名册版式）已全部撤回，不再保留任何自研实现。
-
-绝大多数是**追加一项**，冲突时几乎总是「两边都加了一行」，取并集即可。
+**agy 用量与 dsh 都归上游**：`v1.4.287` 起 agy 用量是 opt-in 实现（设置 → 账户 → Antigravity，
+或 外观 → 状态栏开关，默认关闭）；`v1.4.291` 起 dsh 是一等公民。我们自研的两套都不再保留，
+只在上面这些「上游还没做」的地方补丁。
 
 ## 跟进上游新版本
 
